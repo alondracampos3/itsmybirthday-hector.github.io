@@ -383,7 +383,7 @@ const abrir=()=>{arriba();document.documentElement.classList.add('open');au.play
 arriba();addEventListener('load',()=>{if(env.isConnected)arriba()});
 if(calm)abrir();else{env.onclick=()=>{env.onclick=null;abrir()};env.focus({preventScroll:true})}
 
-$('#list').innerHTML=[['5:00 pm','Abren puertas','Hamburguesas y hot dogs recién hechos. Llega con hambre y agarra lugar cerca del escenario.'],['7:00 pm','The Classic 5 en vivo','Old School Band, la banda de la noche. <a href="https://www.instagram.com/theclassic5five" target="_blank" rel="noopener">Síguelos en Instagram: @theclassic5five</a>'],['11:00 pm','Fin del show','Última canción, última foto y todos a dormir la desvelada.']]
+$('#list').innerHTML=[['5:00 pm','Abren puertas','Hamburguesas y hot dogs recién hechos. Llega con hambre y agarra lugar cerca del escenario.'],['7:00 pm','The Classic 5 en vivo','Old School Band, la banda de la noche. <a href="https://www.instagram.com/theclassic5five" target="_blank" rel="noopener">Síguelos en Instagram: @theclassic5five</a>'],['9:00 pm','Pastel y mañanitas','En versión pesada, cantando todos.'],['11:00 pm','Fin del show','Última canción, última foto y todos a dormir la desvelada.']]
 .map(([t,h,p],i)=>`<li class="rv" style="--x:${40+i*14}px;--r:1deg"><time>${t}</time><div><h3>${h}</h3><p>${p}</p></div></li>`).join('');
 
 /* el pase reutiliza la cabeza de la portada */
