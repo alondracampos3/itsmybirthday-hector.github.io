@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>It's my birthday</title>
-<meta name="claude:search" content="Invitación web de cumpleaños con estilo de cartel de rock It's my birthday, nothing else matters, para Hector, sábado 23 de enero. Un Héctor animado toca la guitarra con la banda The Classic 5 detrás; hay cuenta regresiva, setlist de la noche, sorteo de puesto en la banda, discografía de Hector, cuerdas que suenan y un pase personalizado para confirmar. Quien organiza ve una lista de invitados con totales, donde pega, agrega o quita confirmaciones. Rojo, negro y crema con rayos y estrellas.">
+<meta name="claude:search" content="Invitación web de cumpleaños con estilo de cartel de rock It's my birthday, nothing else matters, para Hector, sábado 23 de enero. Un Héctor animado toca la guitarra con la banda The Classic 5 detrás; hay cuenta regresiva, setlist de la noche, discografía de Hector, cuerdas que suenan y un pase personalizado para confirmar. Quien organiza ve una lista de invitados con totales, donde pega, agrega o quita confirmaciones. Rojo, negro y crema con rayos y estrellas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Londrina+Solid:wght@400;900&display=swap">
 <style>
@@ -89,7 +89,7 @@ h1 span{display:inline-block;animation:slam .5s var(--d) cubic-bezier(.2,1.6,.4,
 #mus{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;filter:none}
 #mb{display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 18px 5px 6px;border:4px solid var(--ink);border-radius:40px;background:var(--gold);color:var(--ink);font:900 20px "Londrina Solid",Impact,sans-serif;text-decoration:none;cursor:pointer}
 #mb:hover{background:var(--cream)}
-#mb svg{width:42px;height:42px;animation:spin 3s linear infinite}html:not(.open) #mus{visibility:hidden}#env:focus-visible{outline:0}
+#mb svg{width:42px;height:42px;animation:spin 3s linear infinite}#fc{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;min-height:54px;padding:5px 24px;border:4px solid var(--ink);border-radius:40px;background:var(--red);color:var(--cream);font:900 22px "Londrina Solid",Impact,sans-serif;text-decoration:none;transition:transform .35s cubic-bezier(.2,1.5,.4,1),visibility .35s}#fc:hover{background:var(--deep)}#fc.no{transform:translateY(110px);visibility:hidden}@media(prefers-reduced-motion:reduce){#fc{transition:none}}html:not(.open) #fc,html:not(.open) #mus{visibility:hidden}#env:focus-visible{outline:0}
 footer{padding-bottom:110px!important}
 
 /* bordes de rayo */
@@ -123,7 +123,7 @@ ol time{font:900 28px/1 "Londrina Solid",Impact,sans-serif;color:var(--red);whit
 ol h3{font-size:clamp(27px,3.4vw,40px)}
 
 /* look */
-.disc{background:var(--cream);color:var(--ink)}
+.disc{background:var(--gold);color:var(--ink)}
 .dp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin:30px 0}
 .dv{position:relative;aspect-ratio:1.42;max-width:560px}
 .cov{position:absolute;left:0;top:0;height:100%;width:auto;aspect-ratio:1;display:block;box-shadow:6px 6px 0 var(--ink)}
@@ -138,15 +138,6 @@ ol h3{font-size:clamp(27px,3.4vw,40px)}
 @media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
 
 /* puesto */
-.rol{background:var(--gold);color:var(--ink)}
-.rol .two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center}
-.rol p{margin:16px 0 24px;max-width:34em}.rol .btn{background:var(--ink);color:var(--cream)}.rol .btn:hover{background:var(--red)}
-.rol :focus-visible{outline-color:var(--ink)}
-.tk{background:var(--ink);color:var(--cream);padding:40px 30px 26px;min-height:230px;clip-path:polygon(1% 3%,99% 0,100% 97%,0 100%)}
-.tk .big{font-size:clamp(46px,6vw,78px)}
-.tk.go{animation:giro .5s cubic-bezier(.2,1.5,.4,1)}
-@keyframes giro{from{transform:rotate(-7deg) scale(.8)}}
-@media(max-width:700px){.rol .two{grid-template-columns:minmax(0,1fr)}}
 #list a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--red)}
 
 /* pase */
@@ -297,11 +288,6 @@ html:not(.open) h1 span,html:not(.open) #hec svg{animation-play-state:paused}
  <div><h2>El setlist</h2><ol id="list"></ol></div>
 </div></section>
 
-<section class="rol zig" id="rol"><div class="in two">
- <div><h2>¿Qué te toca en la banda?</h2><p>Aquí nadie viene de público. Sortea tu puesto, cumple tu misión esa noche y llévatelo en tu pase.</p><button class="btn" id="rb">Sortear mi puesto</button></div>
- <div class="tk" id="tk" aria-live="polite"><div class="big" id="rn">Baterista</div><p id="rm">Marcas el ritmo de los brindis. Mínimo tres en la noche.</p></div>
-</div></section>
-
 <section class="disc zig" id="discos"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="d0" viewBox="0 0 300 300"><rect width="300" height="300" fill="#6b9cc4"/><g stroke="#171412" stroke-width="2.300" stroke-linejoin="round" stroke-linecap="round"><path fill="#5a8ab2" stroke="none" d="M150 130L550 130L542 209Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L520 283L482 353Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L433 413L371 463Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L303 500L227 523Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L150 530L71 522Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L-3 500L-73 462Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L-133 413L-183 351Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L-220 283L-243 207Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L-250 130L-242 51Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L-220 -23L-182 -93Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L-133 -153L-71 -203Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L-3 -240L73 -263Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L150 -270L229 -262Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L303 -240L373 -202Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L433 -153L483 -91Z"/><path fill="#5a8ab2" stroke="none" d="M150 130L520 -23L543 53Z"/><ellipse cx="150" cy="150" rx="120" ry="110" fill="#a9cfe6" fill-opacity=".45" stroke="none"/><path fill="#f8ecd2" fill-opacity=".14" stroke="none" d="M44 0H70L112 240H-6ZM230 0H256L306 240H188Z"/><path fill="#2f4d6b" d="M-5 196H305V206H-5Z"/><path fill="#24405c" d="M-5 206H305V260H-5Z"/><circle cx="14" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><circle cx="44" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><circle cx="74" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><circle cx="104" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><circle cx="134" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><circle cx="164" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><circle cx="194" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><circle cx="224" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><circle cx="254" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><circle cx="284" cy="216" r="4" fill="#e5ab3d" stroke-width="2"/><g transform="translate(18 -34) scale(.88)"><path fill="#e5ab3d" stroke-width="1.700" d="M40 150V118L62 112V144A8 6 0 1 1 56 138V124L46 127V150A8 6 0 1 1 40 144Z"/><path fill="#e5ab3d" stroke-width="1.700" d="M248 122V90L270 84V116A8 6 0 1 1 264 110V96L254 99V122A8 6 0 1 1 248 116Z"/><path fill="#e5ab3d"  d="M48.0 202.0L51.4 210.3L60.4 211.0L53.6 216.8L55.6 225.5L48.0 220.8L40.4 225.5L42.4 216.8L35.6 211.0L44.6 210.3Z"/><path fill="#f8ecd2"  d="M266.0 240.0L268.6 246.4L275.5 246.9L270.3 251.4L271.9 258.1L266.0 254.5L260.1 258.1L261.7 251.4L256.5 246.9L263.4 246.4Z"/>
 <path fill="#f8ecd2" d="M104 262C98 232 112 216 150 216C188 216 202 232 196 262C186 284 114 284 104 262Z"/>
 <path fill="none" stroke-width="24" d="M116 226C96 232 84 224 76 210"/><path fill="none" stroke="#f0b48c" stroke-width="18" d="M116 226C96 232 84 224 76 210"/><path fill="none" stroke-width="24" d="M184 226C214 232 234 226 246 214"/><path fill="none" stroke="#f0b48c" stroke-width="18" d="M184 226C214 232 234 226 246 214"/>
@@ -380,6 +366,7 @@ html:not(.open) h1 span,html:not(.open) #hec svg{animation-play-state:paused}
 </main>
 <footer class="zig"><div class="big">Nos vemos en primera fila</div><p>El lugar está por confirmar.</p></footer>
 
+<a id="fc" class="no" href="#pase">Confirmar</a>
 <div id="mus"><button id="mb" type="button"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#171412"/><path fill="none" stroke="#6b645c" stroke-width="1.500" d="M21 6a15 15 0 0 1 15 15M21 36A15 15 0 0 1 6 21M21 10a11 11 0 0 1 11 11M21 32a11 11 0 0 1-11-11"/><circle cx="21" cy="21" r="7" fill="#b92b1c"/><circle cx="21" cy="21" r="2" fill="#f8ecd2"/></svg>Pon la música</button></div>
 <script>
 {
@@ -448,14 +435,16 @@ sb.onpointerup=sb.onpointercancel=sb.onpointerleave=()=>ly=null;
 if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('pre');io.observe(e)}})}
 
+/* botón flotante: se esconde si ya se ve otro botón de confirmar */
+let ya=false;const ve=new Set(),fc=()=>$('#fc').classList.toggle('no',ya||ve.size>0);
+{const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?ve.add(e.target):ve.delete(e.target));fc()});[$('.stage .r .btn'),$('#f'),$('#lista')].forEach(e=>io.observe(e))}
+
 /* transición de rayo entre secciones */
 let busy=false;const w=$('#wipe');
 $$('a[href^="#"]').forEach(a=>a.onclick=e=>{const t=$(a.getAttribute('href'));e.preventDefault();if(busy)return;const go=()=>{t.scrollIntoView({behavior:'instant'});try{history.replaceState(null,'',a.getAttribute('href'))}catch{}};if(calm)return go();busy=true;w.classList.add('on');setTimeout(go,540);setTimeout(()=>{w.classList.remove('on');busy=false},1150)});
 
-/* puesto en la banda */
+/* discografía */
 const DI=[["1992", "El debut", "Llega al mundo con buen oído. Primero la música, después la siesta."], ["2012", "Primer mostacho", "Noche de estrellas con los amigos de la prepa. Guitarra colgada y bigote de estreno."], ["2020", "Rodada dominguera", "Casco, chamarra y carretera. El domingo se escucha mejor sobre dos ruedas."], ["2026", "El dúo dinámico", "La mejor colaboración de su carrera, y sigue sonando."], ["De siempre", "Grandes éxitos", "¿Vivir eternamente o ver a Kings of Leon en primera fila? Todos sabemos la respuesta: ya estaría en el backstage."]];$('#dth').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.d,v=$('#dv');$('#du').setAttribute('href','#d'+i);[$('#dy').textContent,$('#dt').textContent,$('#ds').textContent]=DI[i];document.querySelectorAll('#dth button').forEach(x=>x.setAttribute('aria-pressed',x===b));v.classList.remove('go');void v.offsetWidth;v.classList.add('go')};
-const RO=[['Baterista','Marcas el ritmo de los brindis. Mínimo tres en la noche.'],['Vocalista','Arrancas las mañanitas a todo pulmón. Sin excusas.'],['Bajista','Nadie te pela, pero sin ti no hay fiesta. Cuidas la hielera.'],['Guitarra líder','Te toca un solo de aire en plena pista, de rodillas.'],['Roadie','Ayudas a cargar y te sirves primero en las hamburguesas.'],['Mánager','Consigues que todos salgan en la foto con Héctor.'],['Fan número uno','Gritas “¡otra, otra!” cada vez que la banda termine.'],['Piloto de gira','Llegas en moto o eliges quién maneja de regreso.']];let ri=0,sorteado=false;
-$('#rb').onclick=()=>{sorteado=true;ri=(ri+1+Math.floor(Math.random()*(RO.length-1)))%RO.length;$('#rn').textContent=$('#pv').textContent=RO[ri][0];$('#rm').textContent=RO[ri][1];const t=$('#tk');t.classList.remove('go');void t.offsetWidth;t.classList.add('go');pluck(82.4,0,true);pluck(123.5,.02,true)};
 
 /* pase */
 const nom=$('#nom'),num=$('#num'),q=()=>num.value==='1'?'1 persona':num.value+' personas';
@@ -471,8 +460,8 @@ const WA='524494643801';
 /* Hoja de Google con las confirmaciones: dirección /exec de la aplicación web de Apps Script */
 const HOJA='';
 const clave=()=>{try{let k=localStorage.getItem('pase');if(!k){k=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);localStorage.setItem('pase',k)}return k}catch{return''}};
-const aHoja=async n=>{const x=await fetch(HOJA,{method:'POST',keepalive:true,body:new URLSearchParams({nombre:n,personas:num.value,puesto:sorteado?RO[ri][0]:'',clave:clave()})});if(!(await x.json()).ok)throw 0};
-const mensaje=n=>`¡Héctor! Soy ${n} y confirmo para tu fiesta del sábado 23 de enero. Pase para ${q()}.${sorteado?'\nMi puesto en la banda: '+RO[ri][0]+'.':''}`;
+const aHoja=async n=>{const x=await fetch(HOJA,{method:'POST',keepalive:true,body:new URLSearchParams({nombre:n,personas:num.value,clave:clave()})});if(!(await x.json()).ok)throw 0};
+const mensaje=n=>`¡Héctor! Soy ${n} y confirmo para tu fiesta del sábado 23 de enero. Pase para ${q()}.`;
 $('#f').onsubmit=async e=>{e.preventDefault();const n=nom.value.trim(),o=$('#msg');if(!n){nom.focus();return}
 if(ocupado)return;
 const d={nombre:n,personas:+num.value,fecha:Date.now()};
@@ -481,7 +470,7 @@ ocupado=true;o.textContent='Guardando…';
 try{await guardar(d);o.textContent=n+' ya está en la lista.';$('#f').reset();for(const x of[nom,num])x.dispatchEvent(new Event('input',{bubbles:true}))}catch{o.textContent='No se pudo guardar. Inténtalo de nuevo.'}
 ocupado=false;return}
 const l=document.createElement('a');l.href='https://wa.me/'+WA+'?text='+encodeURIComponent(mensaje(n));l.target='_blank';l.rel='noopener';l.textContent='Abrir el chat de Héctor';
-o.textContent='Toca enviar en WhatsApp para confirmar. ¿No se abrió? ';o.append(l);if(HOJA){const g=document.createElement('span');g.textContent=' Guardando tu lugar en la lista…';o.append(g);aHoja(n).then(()=>g.textContent=' Tu lugar ya quedó en la lista.',()=>g.textContent=' No se pudo guardar en la lista, pero tu mensaje de WhatsApp también cuenta.')}l.click();
+o.textContent='Toca enviar en WhatsApp para confirmar. ¿No se abrió? ';o.append(l);ya=true;fc();if(HOJA){const g=document.createElement('span');g.textContent=' Guardando tu lugar en la lista…';o.append(g);aHoja(n).then(()=>g.textContent=' Tu lugar ya quedó en la lista.',()=>g.textContent=' No se pudo guardar en la lista, pero tu mensaje de WhatsApp también cuenta.')}l.click();
 if(db&&puede){ocupado=true;try{await guardar(d)}catch{puede=false}ocupado=false}};
 
 /* lista de invitados */
