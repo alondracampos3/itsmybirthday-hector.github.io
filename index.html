@@ -89,7 +89,7 @@ h1 span{display:inline-block;animation:slam .5s var(--d) cubic-bezier(.2,1.6,.4,
 #mus{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;filter:none}
 #mb{display:flex;align-items:center;gap:10px;min-height:54px;padding:5px 18px 5px 6px;border:4px solid var(--ink);border-radius:40px;background:var(--gold);color:var(--ink);font:900 20px "Londrina Solid",Impact,sans-serif;text-decoration:none;cursor:pointer}
 #mb:hover{background:var(--cream)}
-#mb svg{width:42px;height:42px;animation:spin 3s linear infinite}#fc{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;min-height:54px;padding:5px 24px;border:4px solid var(--ink);border-radius:40px;background:var(--red);color:var(--cream);font:900 22px "Londrina Solid",Impact,sans-serif;text-decoration:none;transition:transform .35s cubic-bezier(.2,1.5,.4,1),visibility .35s}#fc:hover{background:var(--deep)}#fc.no{transform:translateY(110px);visibility:hidden}@media(prefers-reduced-motion:reduce){#fc{transition:none}}html:not(.open) #fc,html:not(.open) #mus{visibility:hidden}#env:focus-visible{outline:0}
+#mb svg{width:42px;height:42px;animation:spin 3s linear infinite}#fc{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;min-height:54px;padding:5px 24px;border:4px solid var(--ink);border-radius:40px;background:var(--red);color:var(--cream);font:900 22px "Londrina Solid",Impact,sans-serif;text-decoration:none;transition:transform .35s cubic-bezier(.2,1.5,.4,1),visibility .35s}#fc:hover{background:var(--deep)}@media(max-width:700px){.stage .r .btn{display:none}.stage>div:first-child{grid-column:1/-1}}#fc.no{transform:translateY(110px);visibility:hidden}@media(prefers-reduced-motion:reduce){#fc{transition:none}}html:not(.open) #fc,html:not(.open) #mus{visibility:hidden}#env:focus-visible{outline:0}
 footer{padding-bottom:110px!important}
 
 /* bordes de rayo */
@@ -284,7 +284,7 @@ html:not(.open) h1 span,html:not(.open) #hec svg{animation-play-state:paused}
 <section class="str" id="str" aria-label="Cuerdas de guitarra que suenan al tocarlas"><svg aria-hidden="true"></svg><small>Toca o rasguea las cuerdas. Súbele al volumen</small></section>
 
 <section class="set" id="setlist"><div class="in two">
- <div class="place rv" style="--x:-60px;--r:-6deg"><h3>Lugar por confirmar</h3><p>Muy pronto publicamos aquí la dirección. Aparta la tarde del sábado 23 de enero.</p><!-- Cuando haya lugar: cambia el título, la dirección y este enlace --><p style="margin:20px 0"><a class="btn" id="mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Aguascalientes%2C%20M%C3%A9xico" target="_blank" rel="noopener">Abrir mapa</a></p><p>Por ahora el mapa marca solo la ciudad.</p></div>
+ <div class="place rv" style="--x:-60px;--r:-6deg"><h3>Aquí es la fiesta</h3><p>Sábado 23 de enero, desde las 5:00 pm. Toca el mapa y te lleva directo.</p><p style="margin:20px 0 0"><a class="btn" id="mapa" href="https://maps.app.goo.gl/9UaGtZj2rujBe9j47" target="_blank" rel="noopener">Cómo llegar</a></p></div>
  <div><h2>El setlist</h2><ol id="list"></ol></div>
 </div></section>
 
@@ -364,7 +364,7 @@ html:not(.open) h1 span,html:not(.open) #hec svg{animation-play-state:paused}
  <ul id="ul"></ul>
 </div></section>
 </main>
-<footer class="zig"><div class="big">Nos vemos en primera fila</div><p>El lugar está por confirmar.</p></footer>
+<footer class="zig"><div class="big">Nos vemos en primera fila</div><p>Sábado 23 de enero, 5:00 pm. <a href="https://maps.app.goo.gl/9UaGtZj2rujBe9j47" target="_blank" rel="noopener" style="color:inherit">Cómo llegar</a></p></footer>
 
 <a id="fc" class="no" href="#pase">Confirmar</a>
 <div id="mus"><button id="mb" type="button"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#171412"/><path fill="none" stroke="#6b645c" stroke-width="1.500" d="M21 6a15 15 0 0 1 15 15M21 36A15 15 0 0 1 6 21M21 10a11 11 0 0 1 11 11M21 32a11 11 0 0 1-11-11"/><circle cx="21" cy="21" r="7" fill="#b92b1c"/><circle cx="21" cy="21" r="2" fill="#f8ecd2"/></svg>Pon la música</button></div>
@@ -435,9 +435,9 @@ sb.onpointerup=sb.onpointercancel=sb.onpointerleave=()=>ly=null;
 if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('pre');io.observe(e)}})}
 
-/* botón flotante: se esconde si ya se ve otro botón de confirmar */
+/* botón flotante: se esconde al llegar al formulario */
 let ya=false;const ve=new Set(),fc=()=>$('#fc').classList.toggle('no',ya||ve.size>0);
-{const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?ve.add(e.target):ve.delete(e.target));fc()});[$('.stage .r .btn'),$('#f'),$('#lista')].forEach(e=>io.observe(e))}
+{const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?ve.add(e.target):ve.delete(e.target));fc()});[$('#f'),$('#lista')].forEach(e=>io.observe(e))}
 
 /* transición de rayo entre secciones */
 let busy=false;const w=$('#wipe');
