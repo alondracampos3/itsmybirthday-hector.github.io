@@ -458,7 +458,7 @@ const guardar=async d=>{if(admin){const v=rows.find(r=>key(r.nombre)===key(d.nom
 /* WhatsApp de Héctor: 52 (México) + 10 dígitos */
 const WA='524494643801';
 /* Hoja de Google con las confirmaciones: dirección /exec de la aplicación web de Apps Script */
-const HOJA='';
+const HOJA='https://script.google.com/macros/s/AKfycbwk-zn8AkgSootTdKUENyAsNOizAlBavQD_8wsoXXB54OIE5_Sz9FUEgb2HloN0qiXVxA/exec';
 const clave=()=>{try{let k=localStorage.getItem('pase');if(!k){k=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);localStorage.setItem('pase',k)}return k}catch{return''}};
 const aHoja=async n=>{const x=await fetch(HOJA,{method:'POST',keepalive:true,body:new URLSearchParams({nombre:n,personas:num.value,clave:clave()})});if(!(await x.json()).ok)throw 0};
 const mensaje=n=>`¡Héctor! Soy ${n} y confirmo para tu fiesta del sábado 23 de enero. Pase para ${q()}.`;
